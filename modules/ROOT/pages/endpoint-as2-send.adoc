@@ -27,6 +27,10 @@ Create AS2 endpoints by configuring these settings on the partner or third-party
 |Protocol that the endpoint supports (`AS2`)
 |x
 
+|Partition
+|Runtime deployment partition for the endpoint. Select `default` to deploy the endpoint to the shared environment runtime application. To deploy the endpoint to an isolated Mule application with dedicated compute capacity, select a custom partition that's configured in *<host>* > *Global endpoint settings*. The default is `default`.
+|
+
 |Endpoint name
 |Automatically generated name used to identify the endpoint, which you can subsequently modify manually.
 |x

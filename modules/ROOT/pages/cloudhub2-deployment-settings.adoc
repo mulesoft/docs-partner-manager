@@ -33,10 +33,12 @@ If you select `None`, Partner Manager defaults to using `4.3.0` as the Min Mule 
 [%header%autowidth.spread]
 |===
 | Setting |Description | Default
-| Each B2B endpoint a| Reserved CPU space, CPU space limit, and memory capacity for each Partner Manager endpoint application. Partner Manager deploys a generic Mule app to the runtime for each endpoint protocol and direction (receive or send) combination.
+| Each B2B endpoint a| Reserved CPU space, CPU space limit, and memory capacity for default Partner Manager endpoint applications. Partner Manager deploys a generic shared Mule app to the runtime for each combination of endpoint protocol and direction, receive or send.
+
+Each custom endpoint partition deploys as an independent Mule app with its own dedicated vCore capacity and replica allocation, which you configure in *<host>* > *Global endpoint settings*. See <<capacity-planning>>.
 
 [NOTE]
-Partner manager deploys each AS2 and HTTPS inbound endpoint configuration as a separate Mule application. You can reuse the same endpoint configuration across multiple partners and message types.
+Partner Manager deploys each AS2 and HTTPS inbound endpoint configuration as a separate, dedicated Mule application that doesn't support partitions. You can reuse the same endpoint configuration across multiple partners and message types.
 
 | 0.1 vCores
 | B2B API Replication Service | Reserved CPU space, CPU space limit, and memory capacity for the B2B API Replication Service. | 0.2 vCores
@@ -46,6 +48,17 @@ Partner manager deploys each AS2 and HTTPS inbound endpoint configuration as a s
 For help with sizing, contact your MuleSoft Account Team. 
 +
 . Click *Save*.
+
+[[capacity-planning]]
+== Capacity Planning with Endpoint Partitions
+
+The vCore allocations that you configure in the *Applications* settings apply to core services and default shared endpoint applications. If your organization uses custom xref:endpoints.adoc#endpoint-partitions[endpoint partitions]:
+
+* Inbound SFTP and FTP partitions and outbound AS2, SFTP, FTP, HTTP, and HTTPS partitions deploy as independent runtime apps in your CloudHub 2.0 shared or private space.
+* Each custom partition requires dedicated vCore and replica capacity in addition to the base services.
+* Inbound AS2, HTTP, and HTTPS receive endpoints always deploy as a dedicated Mule app for each endpoint configuration and don't support partitions.
+
+Before you deploy message flows, verify that your CloudHub 2.0 target space has enough unallocated vCore and replica capacity for both your base services and all planned custom partitions.
 
 == See Also
 

@@ -57,6 +57,9 @@ The additional details for an inbound message include the following information:
 * Information about the message source, including the date and time when the message was received from the source, partner message type, endpoint name, filename, and target protocol
 * Identifiers and control number associated with the message
 * Information about the message target, including the date and time when the message was delivered, host message type, target endpoint, protocol, and target filename
+* HTTP response code, when the target protocol is HTTP or HTTPS
+* Response content type
+* Response payload link, if the target endpoint has *Store response payloads* selected or if a xref:endpoint-https-send.adoc#failure-condition-expression[failure condition expression] evaluated to `true`
 
 Take any of the following actions to view and download additional information about the inbound message:
 
@@ -77,6 +80,11 @@ a|
 | View and download the payload sent to the backend.
 a|
 . In the *Target* section, click the link in the *Target file* field.
+. Specify a wrap character, if needed.
+. Click *Download*.
+| View and download the HTTP response payload received from the Target at Host endpoint.
+a|
+. In the *Target* section, click the link in the *Response payload* field.
 . Specify a wrap character, if needed.
 . Click *Download*.
 
@@ -110,6 +118,10 @@ The details for an outbound message include the following information:
 * Information about the message source, including the source message type, source endpoint name, and source protocol
 * Identifiers and control numbers associated with the message
 * Information about the message target, including the partner message type, date, and time when the message was sent to the partner, target filename, and target endpoint name
+* HTTP response code, when the target protocol is HTTP or HTTPS
+* Response content type
+* Response payload link
+* *Message Errors* table, which shows the custom failure reason when a failure condition expression matches
 
 Take any of the following actions to view and download additional information about the outbound message:
 
@@ -136,6 +148,13 @@ a|
 . In the *Target* section, click the link in the *Target file* field.
 . Specify a wrap character, if needed.
 . Click *Download*.
+| View and download the HTTP response payload received from the partner.
+a|
+. In the *Target* section, click the link in the *Response payload* field.
+. Specify a wrap character, if needed.
+. Click *Download*.
+| View custom failure reasons when an outbound HTTP message fails.
+| In the *Message Errors* section, view the failure reason that the xref:endpoint-https-send.adoc#failure-condition-expression[failure condition expression] extracted from the response headers or body.
 | View and download the MDN received from the partner in response to outbound AS2 transmissions.
 a|
 . In the *Summary* section, click the link in the *Transmission details* field to access the message flow diagram.

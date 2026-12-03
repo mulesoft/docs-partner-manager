@@ -17,11 +17,13 @@ Use the following settings to define EDIFACT as the format for the Send to Partn
 |Setting |Description |Default | Required
 |Usage | Message usage. Allowed value is `Send to partners`. | | Yes
 |Format | Format of the message. Allowed value is `EDIFACT`.| |Yes
-|Version | EDIFACT version, such as `d03b` or `d12a`.
+|Version | EDIFACT version, such as `d03b` or `d12a`, or `Custom`.
  |  |Yes
+|Custom Version | Alphanumeric EDIFACT base version, for example, `d97a`. Appears only when *Version* is `Custom`. | | Yes, when *Version* is `Custom`
 |Message type |
-EDIFACT message type, such as `ORDERS`, `DESADV`, or `INVOIC`.
+EDIFACT message type, such as `ORDERS`, `DESADV`, or `INVOIC`, or `Custom`.
  | | Yes
+|Custom Message Type | Alphanumeric custom message type identifier. Appears only when *Message type* is `Custom`. | | Yes, when *Message type* is `Custom`
 |Schema a|EDI schema for the message type. Options include:
 
 * *Use standard EDIFACT-<version>-<message-type>* +
@@ -30,7 +32,9 @@ Applies the standard EDIFACT schema for the version and message type configured.
 Enables you to import a customized xref:connectors::x12-edi/x12-edi-schema-language-reference.adoc[EDI schema language] file if you must make adjustments to the standard EDIFACT schema.
 +
 When using a customized EDI schema, you can assign a custom name to the message type definition, for example, `EDIFACT-d97a-ORDERS-<PartnerName>`.
-| Use standard EDIFACT- <version>| Yes
+
+If you use a custom version or custom message type, upload a custom `.esl` schema file. The *Use standard* option isn't available for custom definitions.
+| Use standard EDIFACT-<version> (`Customize` if *Version* or *Message type* is `Custom`)| Yes
 |Name |Message type name that Partner Manager automatically generates from the schema filename. You can modify this name. | | Yes
 |===
 
@@ -58,9 +62,12 @@ Use the following settings to define X12 as the format for the Send to Partners 
 |Setting |Description |Default | Required
 |Usage | Message usage. Allowed value is `Send to partners`.| |Yes
 |Format | Format of the message. Allowed value is `X12`. ||Yes
-|Version | X12 version, such as `3010` or `5040`.
+|Version | X12 version, such as `3010` or `5040`, or `Custom`.
  |  |Yes
-|Message type |X12 transaction set number, such as `850` for a purchase order or `214` for the shipment status. | | Yes
+|Custom Version | 6-digit numeric base version, for example, `004010`. Appears only when *Version* is `Custom`. | | Yes, when *Version* is `Custom`
+|Industry Code (GS version suffix) | Industry implementation code or GS version suffix of up to six alphanumeric characters. For example, `RIFMAT` results in the envelope version `X12-004010RIFMAT`. Appears only when *Version* is `Custom`. | | No
+|Message type |X12 transaction set number, such as `850` for a purchase order or `214` for the shipment status, or `Custom`. | | Yes
+|Custom Message Type | 3-character alphanumeric transaction set code, for example, `810`. Appears only when *Message type* is `Custom`. | | Yes, when *Message type* is `Custom`
 |Schema a|EDI schema for the message type. Options include:
 
 * *Use standard X12-<version>-<message-type>* +
@@ -69,7 +76,9 @@ Applies the standard X12 schema for the version and message type configured.
 Enables you to import a customized xref:connectors::x12-edi/x12-edi-schema-language-reference.adoc[EDI schema language] file if you must make adjustments to the standard X12 schema.
 +
 When using the customized EDI schema, you can assign a custom name to the message type definition, for example, `X12-7050-204-PartnerName`.
-| Use standard X12-<version> |Yes
+
+If you use a custom version or custom message type, upload a custom `.esl` schema file. The *Use standard* option isn't available for custom definitions.
+| Use standard X12-<version> (`Customize` if *Version* or *Message type* is `Custom`) |Yes
 |Name | Message type name that Partner Manager automatically generates from the schema filename. You can modify this name.  | |Yes
 |===
 

@@ -34,6 +34,23 @@ image::pm-high-level-arch.png["A flowchart showing how data moves between tradin
 |API to store B2B payload data in your storage solution
 |===
 
+[[endpoint-partitions]]
+== Endpoint Partitions Architecture
+
+Partner Manager deploys endpoint configurations into modular runtime applications called partitions. A partition is an independently deployable Mule application scoped to a specific protocol and to the inbound or outbound direction.
+
+* Default partition
++
+Every protocol and direction pair includes a preconfigured `default` partition. All existing endpoints map to the default partition automatically to maintain backward compatibility.
+* Custom partitions
++
+Create custom partitions to isolate partner workloads and to allocate dedicated compute capacity, such as replica size and replica count, for each protocol and direction.
+* Fault and workload isolation
++
+Because each partition runs as a separate Mule application, traffic surges or connection pool exhaustion in one partition don't affect message processing in other partitions.
+
+For more information, see xref:endpoints.adoc#endpoint-partitions[Endpoint Partitions].
+
 == Partner Manager for CloudHub 1.0 or 2.0
 
 When deploying B2B integration message flows to CloudHub 1.0, CloudHub 2.0, Anypoint MQ uses queues between processing stages to add additional reliability to B2B message processing. Anypoint MQ generates queues automatically in the same or nearest available region during the deployment process.

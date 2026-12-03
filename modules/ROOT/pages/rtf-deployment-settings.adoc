@@ -65,7 +65,12 @@ When users replay transmissions when Partner Manager is deployed to Runtime Fabr
 |===
 | Setting |Description | Default
 | Application Name Prefix |  Prefix appended to the Partner Manager application names. Maximum length is five characters. | 
-| Each B2B endpoint | Reserved CPU space, CPU space limit, and memory capacity for each Partner Manager endpoint. Partner Manager deploys a generic Mule app to the runtime for each endpoint protocol and direction (receive or send) combination. For help with sizing, contact your MuleSoft Account Team. a|
+| Each B2B endpoint a| Reserved CPU space, CPU space limit, and memory capacity for default Partner Manager endpoint applications. Partner Manager deploys a generic shared Mule app to the runtime for each combination of endpoint protocol and direction, receive or send. For help with sizing, contact your MuleSoft Account Team.
+
+[NOTE]
+Each custom endpoint partition deploys as an independent Mule app with its own dedicated CPU, memory, and replica allocation, which you configure in *<host>* > *Global endpoint settings*. Inbound AS2, HTTP, and HTTPS receive endpoints always deploy as a dedicated Mule app for each endpoint configuration and don't support partitions. See <<capacity-planning>>.
+
+a|
 
 * *Reserved CPU*: 0.08 vCPU
 * *CPU Limit*: 0.5 vCPU
@@ -94,6 +99,17 @@ When users replay transmissions when Partner Manager is deployed to Runtime Fabr
 |===
 +
 . Click *Save*.
+
+[[capacity-planning]]
+== Capacity Planning with Endpoint Partitions
+
+The resource allocations that you configure in the *Applications* settings apply to core services and default shared endpoint applications. If your organization uses custom xref:endpoints.adoc#endpoint-partitions[endpoint partitions]:
+
+* Inbound SFTP and FTP partitions and outbound AS2, SFTP, FTP, HTTP, and HTTPS partitions deploy as separate runtime apps on your Runtime Fabric cluster.
+* Each custom partition requires dedicated reserved CPU, CPU limit, and memory allocations in addition to the base services.
+* Inbound AS2, HTTP, and HTTPS receive endpoints always deploy as a dedicated Mule app for each endpoint configuration and don't support partitions.
+
+Before you deploy message flows, verify that your Runtime Fabric cluster has enough unallocated CPU and memory across its worker nodes for both base services and all planned custom partitions.
 
 == See Also
 

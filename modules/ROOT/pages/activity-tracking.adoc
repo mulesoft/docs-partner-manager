@@ -98,6 +98,8 @@ The details for an outbound transmission include the following information:
 * Name of the sending (Send to Partners) endpoint
 * Name of the transmitted file
 * Number of messages in the transmission
+* HTTP response code returned by the destination endpoint, for HTTP and HTTPS transmissions
+* HTTP response body returned by the endpoint, if the endpoint has *Store response payloads* selected or if a xref:endpoint-https-send.adoc#failure-condition-expression[failure condition expression] evaluated to `true`
 
 If this transmission is a replay, the details also include the transmission ID of the original (replayed) transmission.
 
@@ -141,6 +143,16 @@ a|
 . In the *Sent transmission* field, click *View payload*.
 . Specify a wrap character, if needed.
 . Click *Download*.
+| View and download the HTTP response payload returned by the partner or target endpoint.
+a|
+. In the message flow diagram, expand the *Sent to* section.
+. In the *Received response* field, click *View response body*.
+. Specify a wrap character, if needed.
+. Click *Download*.
+| View the failure reason when an HTTP transmission fails because of a failure condition.
+a|
+. In the message flow diagram, expand the *Sent to* section.
+. In the error details, review the *Failure reason* extracted from the response headers or body, and the failure condition expression configured on the endpoint.
 | View and download the MDN received from the partner in response to outbound AS2 transmissions.
 a|
 . In the message flow diagram, expand the *Sent to* section.

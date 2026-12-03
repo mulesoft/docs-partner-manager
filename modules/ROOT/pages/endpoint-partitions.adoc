@@ -1,0 +1,83 @@
+= Endpoint Partitions
+
+Use endpoint partitions to distribute inbound and outbound endpoint configurations across multiple, independently deployable runtime applications instead of bundling them into a single application. Use partitions to isolate high-volume partner workloads from standard traffic, prevent high-volume partners from affecting critical flows, and allocate dedicated compute resources, such as vCores, memory, and workers or replicas, for each partition.
+
+== How Endpoint Partitions Work
+
+Partner Manager deploys endpoint configurations into modular runtime applications called partitions. A partition is an independently deployable Mule application scoped to a specific protocol and to the inbound or outbound direction.
+
+* Default partition
++
+Every protocol and direction pair includes a preconfigured `default` partition. The default partition deploys as a shared runtime application that polls and dispatches messages across multiple configured endpoints. All existing endpoints map to the default partition automatically to maintain backward compatibility.
+* Custom partitions
++
+Create custom partitions to isolate partner workloads and to allocate dedicated compute capacity, such as replica size and replica count, for each protocol and direction. Each custom partition deploys as an independent Mule application.
+* Fault and workload isolation
++
+Because each partition runs as a separate Mule application, traffic surges or connection pool exhaustion in one partition don't affect message processing in other partitions.
+
+[[supported-protocols]]
+== Supported Protocols
+
+Custom partitions support these protocols:
+
+* Inbound: SFTP and FTP
+* Outbound: AS2, SFTP, FTP, HTTP, and HTTPS
+
+Inbound AS2, HTTP, and HTTPS receive endpoints always deploy as a separate, dedicated Mule application for each endpoint configuration and don't support partitions. For more information, see xref:deploying-receive-endpoints.adoc[].
+
+[[limits]]
+== Limits
+
+* Each partition supports up to 500 endpoint configurations.
+* Each environment supports up to 50 partitions.
+
+[[capacity-planning]]
+== Capacity Planning
+
+Each custom partition consumes its own vCore, memory, and replica or worker allocation. This allocation is in addition to the Document Processing Service, the API Replication Service, and the default shared endpoint applications. Before you deploy message flows that use custom partitions, verify that your deployment target has enough unallocated capacity for all planned partitions.
+
+For more information about sizing, see:
+
+* xref:cloudhub-deployment-settings.adoc#capacity-planning[Capacity Planning for CloudHub 1.0]
+* xref:cloudhub2-deployment-settings.adoc#capacity-planning[Capacity Planning for CloudHub 2.0]
+* xref:rtf-deployment-settings.adoc#capacity-planning[Capacity Planning for Runtime Fabric]
+
+[[create-partition]]
+== Create a Custom Partition
+
+Before you assign endpoints to a custom partition, define the partition in the global endpoint settings:
+
+. In the Partner Manager sidebar, click your host name, and then click *Global endpoint settings*.
+. Click the direction and protocol for the partition: SFTP or FTP for inbound endpoints, or AS2, SFTP, FTP, or HTTP for outbound endpoints.
+. In the settings panel, for example, *Global SFTP settings: Outbound*, select the *Partitions* tab.
+. Click *Add Partition*.
+. In the *Add Partition* window, configure the partition settings:
++
+[%header%autowidth.spread]
+|===
+|Name |Description
+|Label Name |Unique name for the partition, for example, `Suppliers-SFTP-Inbound` or `Critical-AS2-Outbound`.
+|App name suffix |Suffix that Partner Manager appends to the name of the endpoint application deployed for the partition in Runtime Manager.
+|Override environment runtime settings |When deselected, the partition uses the environment's runtime settings. When selected, sets the runtime capacity for the partition.
+|Replica Size |vCores allocated to each replica of the partition application, for example, `0.1 vCores`. Available only when *Override environment runtime settings* is selected.
+|Replica Count |Number of replicas for the partition application, for example, `1`. Available only when *Override environment runtime settings* is selected.
+|===
+. Click *Save*.
+
+[[assign-endpoint]]
+== Assign an Endpoint to a Partition
+
+After you create a partition, assign endpoints to it:
+
+. xref:create-endpoint.adoc[Create] or xref:modify-endpoints.adoc[modify] an endpoint that uses a <<supported-protocols,supported protocol>>.
+. In the *Partition* field, select `default` to assign the endpoint to the shared environment runtime application, or select a custom partition, for example, `Critical-SFTP-Outbound`, to assign the endpoint to the isolated runtime application for that partition.
+. Click *Save*.
+. Deploy the message flows that use the endpoint. For more information, see xref:deploy-message-flows.adoc[].
+
+== See Also
+
+* xref:endpoints.adoc[]
+* xref:create-endpoint.adoc[]
+* xref:deploy-partner-manager.adoc[]
+* xref:partner-manager-architecture.adoc[]

@@ -53,6 +53,15 @@ For more information, see xref:access-management::permissions-by-product.adoc[Pe
 
 You can deploy Partner Manager runtime applications to CloudHub 1.0, CloudHub 2.0, or Anypoint Runtime Fabric. To configure deployment options, use the *Partner Manager Settings* page in access management.
 
+Use endpoint partitions to size compute and memory capacity for each endpoint protocol and direction:
+
+* Isolate workloads
++
+For protocols or partner flows with heavy traffic, create custom partitions with higher compute allocations to prevent connection pool exhaustion and to isolate critical exchanges from lower-volume traffic.
+* Plan within capacity limits
++
+Each partition supports up to 500 endpoint configurations, and each environment supports up to 50 partitions.
+
 For more information, see xref:deploy-partner-manager.adoc[].
 
 [[payload-storage-api]]

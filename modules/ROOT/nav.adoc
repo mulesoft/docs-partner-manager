@@ -64,6 +64,7 @@
     *** xref:create-endpoint.adoc[Creating Endpoints]
     *** xref:modify-endpoints.adoc[Modifying Endpoints]
     *** xref:delete-endpoints.adoc[Deleting Endpoints]
+    *** xref:endpoint-partitions.adoc[Endpoint Partitions]
     *** xref:receive-endpoints.adoc[Receive Endpoints]
       **** xref:endpoint-as2-receive.adoc[AS2 Receive Endpoint Settings]
       **** xref:endpoint-ftp-receive.adoc[FTP Receive Endpoint Settings]
