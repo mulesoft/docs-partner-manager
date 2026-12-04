@@ -46,7 +46,7 @@ The number and type of endpoint services deployed to your runtime depend on the 
 
 Each unique AS2, HTTP, and HTTPS receive endpoint configuration results in the deployment of its own runtime application. You can view the runtime application name corresponding to a given configuration in Partner Manager, from the endpoint details page.
 
-The endpoints for the transport protocols are always managed within a single generic endpoint service for the protocol and direction. The following table shows the prefix for the endpoint services:
+By default, the endpoints for the transport protocols are managed within a single generic endpoint service for the protocol and direction. To deploy endpoints to separate runtime applications, use <<endpoint-partitions,endpoint partitions>>. The following table shows the prefix for the endpoint services:
 
 [%header%autowidth.spread]
 |===
@@ -63,7 +63,13 @@ The endpoints for the transport protocols are always managed within a single gen
 
 If you deploy to CloudHub, you can assign static IP addresses to the endpoint applications that connect to external systems from Runtime Manager, if your organization or your partners require allowlisting IP addresses. You can share the xref:runtime-manager::managing-applications-on-cloudhub#static-ips[static IP] address assigned to your endpoint application with your partners for them to allowlist the IP address, allowing the application to connect with their server.
 
+[[endpoint-partitions]]
+== Endpoint Partitions
+
+Use endpoint partitions to deploy endpoints to isolated runtime applications with dedicated compute resources instead of the default shared endpoint application. Partitions support inbound SFTP and FTP endpoints and outbound AS2, SFTP, FTP, HTTP, and HTTPS endpoints. For more information, see xref:endpoint-partitions.adoc[].
+
 == See Also
 
 * xref:create-endpoint.adoc[Creating Endpoints]
+* xref:endpoint-partitions.adoc[]
 * xref:deploying-receive-endpoints.adoc[Deploying AS2, HTTP, and HTTPS Receive Endpoints]

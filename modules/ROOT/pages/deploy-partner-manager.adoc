@@ -4,7 +4,28 @@ You can deploy Anypoint Partner Manager runtime apps to either CloudHub or Anypo
 
 To configure Partner Manager deployment settings, use the *Partner Manager Settings* page in access management. You can configure separate deployment settings for each business group environment. You must have the `Partner Manager Administrator` permission to configure or modify deployment settings.
 
-== Deploy Partner Manager Runtime Apps to a New Environment 
+[[deployment-models]]
+== Runtime Application Deployment Models
+
+When you deploy message flows and endpoints, Partner Manager provisions runtime applications based on the protocol and partition configuration:
+
+* Default shared applications
++
+By default, Partner Manager deploys shared runtime applications that poll and dispatch messages across configured endpoints.
+* Dedicated endpoint applications
++
+Inbound AS2, HTTP, and HTTPS receive endpoints always deploy as a dedicated Mule application for each endpoint configuration and don't support endpoint partitions.
+* Partitioned runtime applications
++
+Create custom xref:endpoints.adoc#endpoint-partitions[endpoint partitions] to isolate high-priority traffic or high-volume partners, or to allocate specific vCore capacity and worker counts to specific protocols:
++
+** Inbound: SFTP and FTP
+** Outbound: AS2, SFTP, FTP, HTTP, and HTTPS
+
+[NOTE]
+Each custom partition deploys as an independent Mule application. Before you deploy, verify that your target environment has enough unallocated vCore capacity for both the core services and your custom partitions.
+
+== Deploy Partner Manager Runtime Apps to a New Environment
 
 You must configure Partner Manager settings for a new environment if there is no Partner Manager configuration for any environment in a particular business group:
 
@@ -12,7 +33,10 @@ include::partial$access-mgmt-steps-partial.adoc[]
 
 . Click *Partner Manager* and then click *Configure new environment*.
 . Select the environment and deployment target types.
-. In the *Configure a Partner Manager environment* window, configure either xref:cloudhub-deployment-settings.adoc[CloudHub 1.0 deployment settings], xref:cloudhub2-deployment-settings.adoc[CloudHub 2.0 deployment settings], or xref:rtf-deployment-settings.adoc[Runtime Fabric deployment settings].
+. In the *Configure a Partner Manager environment* window, configure either xref:cloudhub-deployment-settings.adoc[CloudHub 1.0 deployment settings], xref:cloudhub2-deployment-settings.adoc[CloudHub 2.0 deployment settings], or xref:rtf-deployment-settings.adoc[Runtime Fabric deployment settings]:
++
+** Base services sizing: Allocate enough vCores and replicas or workers for the core Partner Manager applications: Document Processing Service and API Replication Service.
+** Partition capacity planning: If you plan to configure custom endpoint partitions, calculate the total vCore requirements for each custom partition application in advance, and verify that your environment has enough unallocated vCores before you deploy.
 
 == Deploy Partner Manager Runtime Apps to an Existing Environment
 
@@ -22,6 +46,8 @@ include::partial$access-mgmt-steps-partial.adoc[]
 
 . Click *Partner Manager*.
 . In the *Configure a Partner Manager environment* window, configure xref:cloudhub-deployment-settings.adoc[CloudHub 1.0 deployment settings], xref:cloudhub2-deployment-settings.adoc[CloudHub 2.0 deployment settings], or xref:rtf-deployment-settings.adoc[Runtime Fabric deployment settings].
+
+Verify that your deployment target has enough remaining vCore capacity for your base services and any planned custom endpoint partitions. Each custom partition deploys as an independent runtime application that consumes its own allocated worker capacity.
 
 == Modify Partner Manager Deployment Settings
 

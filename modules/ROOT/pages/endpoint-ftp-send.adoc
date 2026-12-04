@@ -33,6 +33,10 @@ Create FTP send endpoints by configuring these settings on the *<host>* or *Part
 | Protocol that the endpoint supports (`FTP`).
 | x
 
+|Partition
+|Runtime deployment partition for the endpoint. Select `default` to deploy the endpoint to the shared environment runtime application. To deploy the endpoint to an isolated Mule application with dedicated compute capacity, select a custom partition that's configured in *<host>* > *Global endpoint settings*. The default is `default`.
+|
+
 |Endpoint Name
 | Automatically generated name used to identify the endpoint, which you can modify manually.
 | x

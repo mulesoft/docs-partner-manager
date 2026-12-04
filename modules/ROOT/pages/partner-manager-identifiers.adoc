@@ -16,8 +16,42 @@ Add identifiers and configure their values in the *<host>* page.
 * <<x12-gs,X12 - GS>>
 * <<x12-isa,X12 - ISA>>
 . In *Identifier Value*, enter a value to uniquely name your identifier.
-. If you selected *EDIFACT-UNB* or *X12-ISA* as the *Type* value, you must also select a *Qualifier* from the list.
+. If you selected *EDIFACT-UNB* or *X12-ISA* as the *Type* value, also select a *Qualifier* from the list, or select a <<custom-qualifiers,custom qualifier>>.
 . Click *Create identifier*.
+
+[[custom-qualifiers]]
+== Custom Identifier Qualifiers
+
+Use custom identifier qualifiers to define specialized or proprietary interchange qualifier codes for X12 ISA and EDIFACT UNB interchange envelopes. After you configure custom qualifiers in your host, you can select them in the *Identifiers* section when you create identifiers for the host or your partners.
+
+=== Add a Custom Identifier Qualifier
+
+. In the sidebar, select your host.
+. In the *Custom identifier qualifiers* section, click *New*.
+. In the *New qualifier* window, configure these settings:
++
+[%header%autowidth.spread]
+|===
+|Setting |Description
+|Identifier Type a|Interchange standard for the qualifier:
+
+* *X12 - ISA*: Creates a qualifier for the X12 interchange control header, in the ISA05 and ISA07 elements.
+* *EDIFACT - UNB*: Creates a qualifier for the EDIFACT interchange header, in the UNB identification code qualifier.
+|Qualifier Code |Code used in the EDI interchange envelope, for example, `PR` for X12 or `ABC` for EDIFACT.
+|Qualifier Label |Descriptive label that Partner Manager shows when you select the qualifier, for example, `PR - Customer code` or `ABC EDIFACT Customer Qualifier`.
+|Description (Optional) |Additional business or technical context about when and how to use the qualifier.
+|===
+. Click *Create Qualifier*.
+
+The custom qualifier appears in the *Custom identifier qualifiers* list with its code, label, and identifier type.
+
+=== Use Custom Qualifiers in Identifiers
+
+After you create a custom identifier qualifier:
+
+. In the *Identifiers* section of the host or a partner, click *New*.
+. From the *Type* dropdown menu, select your custom qualifier, which appears under its standard, for example, *X12 - ISA: PR - Customer code* or *EDIFACT - UNB: ABC EDIFACT Customer Qualifier*.
+. Enter the host's or partner's identifier value and click *Save*.
 
 [[edifact-unb]]
 == EDIFACT UNB Identifier Values
@@ -30,7 +64,7 @@ Use the following values to configure the EDIFACT UNB identifier type:
 
 |Qualifier
 |
-Select the qualifier types for the partner’s EDIFACT UNB identifier from the drop-down menu.
+Select the qualifier type for the partner’s EDIFACT UNB identifier from the dropdown menu, or select a <<custom-qualifiers,custom qualifier>>, for example, `BA - Billing Account Number`, if the partner uses a scheme outside the standard published lists.
 |Yes
 | Identifier value
 | Specify the EDIFACT-UNB ID for your partner, which can be up to 15 characters. Your partner supplies you with the proper EDIFACT Interchange Sender and Receiver IDs during onboarding.
@@ -63,7 +97,7 @@ Use the following values to configure the X12 ISA identifier type:
 |Setting |Description | Required
 
 |Qualifier
-a| Select the qualifier type for the partner’s X12-ISA identifier from the drop-down menu.
+a| Select the qualifier type for the partner’s X12-ISA identifier from the dropdown menu, or select a <<custom-qualifiers,custom qualifier>>, for example, `BA - Billing Account Number`.
 |Yes
 |Identifier value
 |EDI X12-ISA ID for your partner, which can be up to 15 characters. Your partner supplies you with the proper EDI X12 Interchange Sender and Receiver IDs during onboarding.

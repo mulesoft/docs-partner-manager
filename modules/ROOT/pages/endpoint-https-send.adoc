@@ -32,6 +32,10 @@ Create HTTP and HTTPS send endpoints by configuring these settings on the host, 
 | Protocol that the endpoint supports (`HTTP` or `HTTPS`).
 |x
 
+|Partition
+|Runtime deployment partition for the endpoint. Select `default` to deploy the endpoint to the shared environment runtime application. To deploy the endpoint to an isolated Mule application with dedicated compute capacity, select a custom partition that's configured in *<host>* > *Global endpoint settings*. The default is `default`.
+|
+
 |Endpoint Name
 |Automatically generated name used to identify the endpoint, which you can subsequently modify manually.
 |x
@@ -45,6 +49,18 @@ Create HTTP and HTTPS send endpoints by configuring these settings on the host, 
 Enter a well-formed URL (including the path) that specifies where to send the request, for example:
 `+https://www.mulesoft.com/sendRequest+`
 |x
+
+|Store response payloads
+|When selected, Partner Manager saves all HTTP response bodies and HTTP response status codes to payload storage for runtime calls on this endpoint, for both success and failure responses. When deselected, Partner Manager doesn't store response payloads unless a failure condition expression evaluates to `true`.
+|
+
+|Headers map (optional)
+|Uploaded DataWeave (`.dwl`) script that dynamically generates custom HTTP request headers, evaluated against the source document. The script must return an array of `{ name, value }` objects. Custom headers override standard headers that have the same name. For more information, see <<headers-map>>.
+|
+
+|Failure Condition Expression (optional)
+|DataWeave expression that Partner Manager evaluates against the HTTP response of a 2xx call. If the expression returns `true` or an object with `failure: true`, Partner Manager marks the transmission as failed with the `APP:DELIVERY_FAILED` error and stores the response payload. For more information, see <<failure-condition-expression>>.
+|
 
 |Response Timeout (in milliseconds)
 |Maximum time, in milliseconds, for the request element to block the execution of a flow that is waiting for the HTTP response. The default is 15000 milliseconds.
@@ -87,6 +103,120 @@ Uses a certificate that was not issued or signed by a CA. With this option, you 
 Allows an insecure connection that doesn’t perform certificate validation.
 |x
 |===
+
+[[headers-map]]
+== Headers Map
+
+To add custom or dynamic HTTP headers to outbound requests, upload a DataWeave (`.dwl`) script in the *Headers map (optional)* field.
+
+* Execution context
++
+The Document Processing Service evaluates the script against the source document.
+* Available variables
++
+** `payload`: The source document payload.
+** System metadata: `transmissionId`, `messageId`, `BusKey`, and `customAttributes`.
+** `b2bMessageContext`: Provides access to `sourceProtocol` and to `customProtocolHeaders`, which contains the inbound `X-APM-*` request headers. For more information, see xref:access-source-message-attributes.adoc[].
+* Return requirement
++
+The script must output `application/java` as an array of key-value objects: `[ { name: String, value: String } ]`.
+* Merge and conflict behavior
++
+Partner Manager merges the output headers into the outbound HTTP request. If a custom header conflicts with a standard header, the custom header takes precedence.
+* Error handling
++
+The headers map is optional and non-fatal. If you don't upload a script, or if the script fails during evaluation, Partner Manager sends the transmission without custom headers.
+
+This example script generates dynamic headers:
+
+[source,dwl]
+----
+%dw 2.0
+output application/java
+---
+[
+  {
+    name: "X-Purchase-Order-Id",
+    value: payload.PurchaseOrderCommunicationABO.PurchaseOrder.PurchaseOrderHeaderId as String
+  },
+  {
+    name: "X-Transmission-Id",
+    value: transmissionId
+  },
+  {
+    name: "X-Source-System",
+    value: "AnypointPartnerManager"
+  }
+]
+----
+
+[[failure-condition-expression]]
+== Failure Condition Expression
+
+By default, Partner Manager marks an outbound HTTP call as *Delivered* when it receives a 2xx response, and *Failed* when it receives any non-2xx response. Use the *Failure Condition Expression* field to flag application-level or business-level failures returned in the body or headers of a 2xx response.
+
+* Execution order
++
+Non-2xx responses always trigger a failure. Partner Manager evaluates the expression only when the response status code is 2xx.
+* Available variables
++
+** `payload`: The HTTP response body.
+** `statusCode`: The integer HTTP response status code, for example, `200` or `207`.
+** `headers`: The map of HTTP response headers, with case-insensitive keys.
+* Response persistence
++
+When the expression flags a failure, Partner Manager stores the response payload, even if *Store response payloads* isn't selected.
+
+The expression can return either of these formats:
+
+* Structured object
++
+Returns `{ failure: Boolean, failureReason: String }`. The `failureReason` value, up to 250 characters, appears as the error message in activity tracking.
++
+[source,dwl]
+----
+%dw 2.0
+output application/java
+---
+{
+  failure: payload.processingStatus == "FAILED",
+  failureReason: payload.errorDescription default "Target partner rejected the shipment authorization"
+}
+----
++
+* Boolean
++
+Returns `true` or `false`. When the expression returns `true`, Partner Manager marks the transmission as failed with a generic system message.
++
+This example flags a failure based on the response body:
++
+[source,dwl]
+----
+%dw 2.0
+output application/java
+---
+payload.status == "REJECTED"
+----
++
+This example flags a failure based on a response header:
++
+[source,dwl]
+----
+%dw 2.0
+output application/java
+---
+headers.processingError == "true"
+----
++
+This example flags a failure based on the HTTP status code:
++
+[source,dwl]
+----
+%dw 2.0
+output application/java
+---
+statusCode == 207
+----
 
 include::partial$https-send.adoc[]
 

@@ -88,6 +88,11 @@ Source endpoint in an outbound message flow that receives application messages f
 +
 Target endpoint in an outbound message flow through which transformed B2B messages are sent to the partners either directly or via third-party connections
 
+[[endpoint-partitions]]
+==== Endpoint Partitions
+
+Use endpoint partitions to distribute inbound and outbound endpoint configurations across multiple, independently deployable runtime applications instead of bundling them into a single application. Use partitions to isolate high-volume partner workloads from standard traffic and to size compute resources, such as vCores and replicas, for each partition. For more information, see xref:endpoints.adoc#endpoint-partitions[Endpoint Partitions].
+
 [[message-types]]
 === Message Types
 
