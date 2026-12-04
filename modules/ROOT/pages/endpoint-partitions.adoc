@@ -8,7 +8,7 @@ Partner Manager deploys endpoint configurations into modular runtime application
 
 * Default partition
 +
-Every protocol and direction pair includes a preconfigured `default` partition. The default partition deploys as a shared runtime application that polls and dispatches messages across multiple configured endpoints. All existing endpoints map to the default partition automatically to maintain backward compatibility.
+The protocols and directions that support partitions include a preconfigured `default` partition. The default partition deploys as a shared runtime application that polls and dispatches messages across multiple configured endpoints. All existing endpoints map to the default partition automatically to maintain backward compatibility.
 * Custom partitions
 +
 Create custom partitions to isolate partner workloads and to allocate dedicated compute capacity, such as replica size and replica count, for each protocol and direction. Each custom partition deploys as an independent Mule application.
@@ -22,9 +22,9 @@ Because each partition runs as a separate Mule application, traffic surges or co
 Custom partitions support these protocols:
 
 * Inbound: SFTP and FTP
-* Outbound: AS2, SFTP, FTP, HTTP, and HTTPS
+* Outbound: AS2, SFTP, FTP, and HTTP(S)
 
-Inbound AS2, HTTP, and HTTPS receive endpoints always deploy as a separate, dedicated Mule application for each endpoint configuration and don't support partitions. For more information, see xref:deploying-receive-endpoints.adoc[].
+Inbound AS2 and HTTP(S) receive endpoints always deploy as a separate, dedicated Mule application for each endpoint configuration and don't support partitions. For more information, see xref:deploying-receive-endpoints.adoc[].
 
 [[limits]]
 == Limits
@@ -51,7 +51,7 @@ Before you assign endpoints to a custom partition, define the partition in the g
 . In the Partner Manager sidebar, click your host name, and then click *Global endpoint settings*.
 . Click the direction and protocol for the partition: SFTP or FTP for inbound endpoints, or AS2, SFTP, FTP, or HTTP for outbound endpoints.
 +
-NOTE: The HTTP partition setting applies to both outbound HTTP and HTTPS endpoints.
+NOTE: The HTTP(S) partition setting applies to both HTTP and HTTPS endpoints.
 . In the settings panel, for example, *Global SFTP settings: Outbound*, select the *Partitions* tab.
 . Click *Add Partition*.
 . In the *Add Partition* window, configure the partition settings:

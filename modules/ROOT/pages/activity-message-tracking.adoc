@@ -57,7 +57,7 @@ The additional details for an inbound message include the following information:
 * Information about the message source, including the date and time when the message was received from the source, partner message type, endpoint name, filename, and target protocol
 * Identifiers and control number associated with the message
 * Information about the message target, including the date and time when the message was delivered, host message type, target endpoint, protocol, and target filename
-* HTTP response code, when the target protocol is HTTP or HTTPS
+* HTTP response code, when the target protocol is HTTP(S)
 * Response content type
 * Response payload link, if the target endpoint has *Store response payloads* selected or if a xref:endpoint-https-send.adoc#failure-condition-expression[failure condition expression] evaluated to `true`
 
@@ -118,7 +118,7 @@ The details for an outbound message include the following information:
 * Information about the message source, including the source message type, source endpoint name, and source protocol
 * Identifiers and control numbers associated with the message
 * Information about the message target, including the partner message type, date, and time when the message was sent to the partner, target filename, and target endpoint name
-* HTTP response code, when the target protocol is HTTP or HTTPS
+* HTTP response code, when the target protocol is HTTP(S)
 * Response content type
 * Response payload link
 * *Message Errors* table, which shows the custom failure reason when a failure condition expression matches

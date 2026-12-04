@@ -1,21 +1,21 @@
 = HTTP and HTTPS Send Endpoint Settings
 
-HTTP and HTTPS send endpoint settings configure where to send B2B messages transmitted over HTTP or HTTPS, respectively. There are two types of HTTP and HTTPS send endpoints:
+HTTP(S) send endpoint settings configure where to send B2B messages transmitted over HTTP or HTTPS. There are two types of HTTP(S) send endpoints:
 
 * Send to Partners
 ** Target endpoint in an outbound message flow through which transformed B2B messages are sent to the partners either directly or via a third-party connection
 ** Acknowledgement endpoint in an inbound message flow
 
 +
-A host, partner, or third-party connection can own HTTP and HTTPS Send to Partners endpoints.
+A host, partner, or third-party connection can own HTTP(S) Send to Partners endpoints.
 +
 * Target at Host
 +
 Target endpoint in an inbound message flow through which transformed messages are sent to the backend applications.
 +
-Only a host can own HTTP and HTTPS Target at Host endpoints.
+Only a host can own HTTP(S) Target at Host endpoints.
 
-Create HTTP and HTTPS send endpoints by configuring these settings on the host, partner, or third-party connection page. You can also create these endpoints when you configure an outbound message flow.
+Create HTTP(S) send endpoints by configuring these settings on the host, partner, or third-party connection page. You can also create these endpoints when you configure an outbound message flow.
 
 [%header%autowidth.spread]
 |===
@@ -45,7 +45,7 @@ Create HTTP and HTTPS send endpoints by configuring these settings on the host, 
 |
 
 |URL
-|Target HTTP or HTTPS service to which to send transformed X12, EDIFACT, JSON, XML, or CSV messages. The URL must be accessible from the runtime environment that processes your B2B integrations.
+|Target HTTP(S) service to which to send transformed X12, EDIFACT, JSON, XML, or CSV messages. The URL must be accessible from the runtime environment that processes your B2B integrations.
 Enter a well-formed URL (including the path) that specifies where to send the request, for example:
 `+https://www.mulesoft.com/sendRequest+`
 |x
@@ -67,7 +67,7 @@ Enter a well-formed URL (including the path) that specifies where to send the re
 |x
 
 |Retry interval (in seconds)
-|Frequency of reconnection attempts when unable to connect to the remote HTTP or HTTPS service. The default is 60 seconds.
+|Frequency of reconnection attempts when unable to connect to the remote HTTP(S) service. The default is 60 seconds.
 |x
 
 |Maximum retry attempts
@@ -75,7 +75,7 @@ Enter a well-formed URL (including the path) that specifies where to send the re
 |x
 
 |Authentication type
-a|Authentication method used to protect the HTTP or HTTPS endpoint. Values are:
+a|Authentication method used to protect the HTTP(S) endpoint. Values are:
 
 * None
 +

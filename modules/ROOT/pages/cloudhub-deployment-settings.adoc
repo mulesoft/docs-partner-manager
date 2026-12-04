@@ -44,7 +44,7 @@ Each custom endpoint partition deploys as an independent Mule app with its own d
 a| 0.1 vCores
 | B2B API Replication Service | Reserved CPU space, CPU space limit, and memory capacity for the B2B API Replication Service. | 0.2 vCores
 | B2B Document Processing Service | Reserved CPU space, CPU space limit, and memory capacity for the B2B Document Processing Service. | 0.2 vCores
-| Deploy HTTP/AS2 apps to private port | Directs CloudHub to automatically deploy newly created AS2, HTTP, and HTTPS endpoints to a private port.| Selected
+| Deploy HTTP/AS2 apps to private port | Directs CloudHub to automatically deploy newly created AS2 and HTTP(S) endpoints to a private port.| Selected
 |===
 +
 For help with sizing, contact your MuleSoft Account Team. 
@@ -56,9 +56,9 @@ For help with sizing, contact your MuleSoft Account Team.
 
 The vCore allocations that you configure in the *Applications* settings apply to core services and default shared endpoint applications. If your organization uses custom xref:endpoints.adoc#endpoint-partitions[endpoint partitions]:
 
-* Inbound SFTP and FTP partitions and outbound AS2, SFTP, FTP, HTTP, and HTTPS partitions deploy as separate runtime apps.
+* Inbound SFTP and FTP partitions and outbound AS2, SFTP, FTP, and HTTP(S) partitions deploy as separate runtime apps.
 * Each custom partition requires its own vCore allocation in addition to the base services.
-* Inbound AS2, HTTP, and HTTPS receive endpoints always deploy as a dedicated Mule app for each endpoint and don't support partitions.
+* Inbound AS2 and HTTP(S) receive endpoints always deploy as a dedicated Mule app for each endpoint and don't support partitions.
 
 Before you deploy, verify that your CloudHub organization has enough unallocated vCore capacity for both the base settings and all planned custom partitions.
 
