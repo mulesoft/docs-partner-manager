@@ -50,6 +50,8 @@ Before you assign endpoints to a custom partition, define the partition in the g
 
 . In the Partner Manager sidebar, click your host name, and then click *Global endpoint settings*.
 . Click the direction and protocol for the partition: SFTP or FTP for inbound endpoints, or AS2, SFTP, FTP, or HTTP for outbound endpoints.
++
+NOTE: The HTTP partition setting applies to both outbound HTTP and HTTPS endpoints.
 . In the settings panel, for example, *Global SFTP settings: Outbound*, select the *Partitions* tab.
 . Click *Add Partition*.
 . In the *Add Partition* window, configure the partition settings:

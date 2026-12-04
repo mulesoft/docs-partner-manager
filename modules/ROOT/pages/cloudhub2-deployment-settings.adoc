@@ -38,7 +38,7 @@ If you select `None`, Partner Manager defaults to using `4.3.0` as the Min Mule 
 Each custom endpoint partition deploys as an independent Mule app with its own dedicated vCore capacity and replica allocation, which you configure in *<host>* > *Global endpoint settings*. See <<capacity-planning>>.
 
 [NOTE]
-Partner Manager deploys each AS2 and HTTPS inbound endpoint configuration as a separate, dedicated Mule application that doesn't support partitions. You can reuse the same endpoint configuration across multiple partners and message types.
+Partner Manager deploys each AS2, HTTP, and HTTPS inbound endpoint configuration as a separate, dedicated Mule application that doesn't support partitions. You can reuse the same endpoint configuration across multiple partners and message types.
 
 | 0.1 vCores
 | B2B API Replication Service | Reserved CPU space, CPU space limit, and memory capacity for the B2B API Replication Service. | 0.2 vCores

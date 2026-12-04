@@ -49,6 +49,24 @@ Create custom partitions to isolate partner workloads and to allocate dedicated 
 +
 Because each partition runs as a separate Mule application, traffic surges or connection pool exhaustion in one partition don't affect message processing in other partitions.
 
+image::endpoint-partitions-architecture.png["Endpoint partitions architecture showing the control plane, inbound sources, and outbound targets"]
+
+[%header%autowidth.spread]
+|===
+|Callout |Name |Description
+|image:pm-annotation-1.png["A circle with a number 1 inside"]
+|Control Plane
+|MuleSoft-hosted cloud service where you define partitions in the global endpoint settings, assign endpoints to partitions, and deploy message flows. Runtime applications receive the latest configuration from the control plane at five-minute intervals.
+
+|image:pm-annotation-2.png["A circle with a number 2 inside"]
+|Inbound Sources
+|Trading partners and backend systems that send messages to Partner Manager. Inbound SFTP and FTP endpoints deploy to the default partition or to a custom partition. Inbound AS2, HTTP, and HTTPS endpoints always deploy as a dedicated Mule application for each endpoint configuration and don't support partitions.
+
+|image:pm-annotation-3.png["A circle with a number 3 inside"]
+|Outbound Targets
+|Trading partners and internal applications that receive messages from Partner Manager. Outbound AS2, SFTP, FTP, HTTP, and HTTPS endpoints deploy to the default partition or to a custom partition. The HTTP partition setting applies to both HTTP and HTTPS endpoints.
+|===
+
 For more information, see xref:endpoints.adoc#endpoint-partitions[Endpoint Partitions].
 
 == Partner Manager for CloudHub 1.0 or 2.0
