@@ -14,13 +14,13 @@ When you deploy message flows and endpoints, Partner Manager provisions runtime 
 By default, Partner Manager deploys shared runtime applications that poll and dispatch messages across configured endpoints.
 * Dedicated endpoint applications
 +
-Inbound AS2, HTTP, and HTTPS receive endpoints always deploy as a dedicated Mule application for each endpoint configuration and don't support endpoint partitions.
+Inbound AS2 and HTTP(S) receive endpoints always deploy as a dedicated Mule application for each endpoint configuration and don't support endpoint partitions.
 * Partitioned runtime applications
 +
 Create custom xref:endpoints.adoc#endpoint-partitions[endpoint partitions] to isolate high-priority traffic or high-volume partners, or to allocate specific vCore capacity and worker counts to specific protocols:
 +
 ** Inbound: SFTP and FTP
-** Outbound: AS2, SFTP, FTP, HTTP, and HTTPS
+** Outbound: AS2, SFTP, FTP, and HTTP(S)
 
 [NOTE]
 Each custom partition deploys as an independent Mule application. Before you deploy, verify that your target environment has enough unallocated vCore capacity for both the core services and your custom partitions.

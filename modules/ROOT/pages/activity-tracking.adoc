@@ -98,7 +98,7 @@ The details for an outbound transmission include the following information:
 * Name of the sending (Send to Partners) endpoint
 * Name of the transmitted file
 * Number of messages in the transmission
-* HTTP response code returned by the destination endpoint, for HTTP and HTTPS transmissions
+* HTTP response code returned by the destination endpoint, for HTTP(S) transmissions
 * HTTP response body returned by the endpoint, if the endpoint has *Store response payloads* selected or if a xref:endpoint-https-send.adoc#failure-condition-expression[failure condition expression] evaluated to `true`
 
 If this transmission is a replay, the details also include the transmission ID of the original (replayed) transmission.

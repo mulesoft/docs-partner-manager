@@ -68,7 +68,7 @@ When users replay transmissions when Partner Manager is deployed to Runtime Fabr
 | Each B2B endpoint a| Reserved CPU space, CPU space limit, and memory capacity for default Partner Manager endpoint applications. Partner Manager deploys a generic shared Mule app to the runtime for each combination of endpoint protocol and direction, receive or send. For help with sizing, contact your MuleSoft Account Team.
 
 [NOTE]
-Each custom endpoint partition deploys as an independent Mule app with its own dedicated CPU, memory, and replica allocation, which you configure in *<host>* > *Global endpoint settings*. Inbound AS2, HTTP, and HTTPS receive endpoints always deploy as a dedicated Mule app for each endpoint configuration and don't support partitions. See <<capacity-planning>>.
+Each custom endpoint partition deploys as an independent Mule app with its own dedicated CPU, memory, and replica allocation, which you configure in *<host>* > *Global endpoint settings*. Inbound AS2 and HTTP(S) receive endpoints always deploy as a dedicated Mule app for each endpoint configuration and don't support partitions. See <<capacity-planning>>.
 
 a|
 
@@ -105,9 +105,9 @@ a|
 
 The resource allocations that you configure in the *Applications* settings apply to core services and default shared endpoint applications. If your organization uses custom xref:endpoints.adoc#endpoint-partitions[endpoint partitions]:
 
-* Inbound SFTP and FTP partitions and outbound AS2, SFTP, FTP, HTTP, and HTTPS partitions deploy as separate runtime apps on your Runtime Fabric cluster.
+* Inbound SFTP and FTP partitions and outbound AS2, SFTP, FTP, and HTTP(S) partitions deploy as separate runtime apps on your Runtime Fabric cluster.
 * Each custom partition requires dedicated reserved CPU, CPU limit, and memory allocations in addition to the base services.
-* Inbound AS2, HTTP, and HTTPS receive endpoints always deploy as a dedicated Mule app for each endpoint configuration and don't support partitions.
+* Inbound AS2 and HTTP(S) receive endpoints always deploy as a dedicated Mule app for each endpoint configuration and don't support partitions.
 
 Before you deploy message flows, verify that your Runtime Fabric cluster has enough unallocated CPU and memory across its worker nodes for both base services and all planned custom partitions.
 
