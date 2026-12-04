@@ -51,7 +51,7 @@ Enter a well-formed URL (including the path) that specifies where to send the re
 |x
 
 |Store response payloads
-|When selected, Partner Manager saves all HTTP response bodies and HTTP response status codes to payload storage for runtime calls on this endpoint, for both success and failure responses. When deselected, Partner Manager doesn't store response payloads unless a failure condition expression evaluates to `true`.
+|When selected, Partner Manager saves all HTTP response bodies and HTTP response status codes to payload storage for runtime calls on this endpoint, for both success and failure responses. When deselected, Partner Manager doesn't store response payloads unless a failure condition expression evaluates to `true`. Endpoints created before this option was available keep it deselected and have no failure condition expression, so their behavior doesn't change. To change this behavior, select this option, add a failure condition expression, or both.
 |
 
 |Headers map (optional)
