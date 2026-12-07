@@ -15,7 +15,7 @@ Use the *Partners* page to create new send and receive endpoints owned by partne
 +
 ** For protocols that support xref:endpoints.adoc#endpoint-partitions[endpoint partitions], in the *Partition* field, select `default` to assign the endpoint to the shared environment runtime application, or select a custom partition, for example, `Critical-SFTP-Outbound`, to assign the endpoint to an isolated runtime application with dedicated compute resources.
 +
-Inbound AS2, HTTP, and HTTPS receive endpoints always deploy as separate, dedicated applications and don't show the *Partition* field.
+Inbound AS2 and HTTP(S) receive endpoints always deploy as separate, dedicated applications and don't show the *Partition* field.
 ** Configure the remaining connection settings for the selected protocol, such as host, port, and authentication type.
 . Click *Save*.
 

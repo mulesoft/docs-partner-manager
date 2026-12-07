@@ -44,7 +44,7 @@ Partner Manager’s deployment orchestration service inspects the message flow a
 
 The number and type of endpoint services deployed to your runtime depend on the transport protocols used to exchange data with your partners and backend systems.
 
-Each unique AS2, HTTP, and HTTPS receive endpoint configuration results in the deployment of its own runtime application. You can view the runtime application name corresponding to a given configuration in Partner Manager, from the endpoint details page.
+Each unique AS2 and HTTP(S) receive endpoint configuration results in the deployment of its own runtime application. You can view the runtime application name corresponding to a given configuration in Partner Manager, from the endpoint details page.
 
 By default, the endpoints for the transport protocols are managed within a single generic endpoint service for the protocol and direction. To deploy endpoints to separate runtime applications, use <<endpoint-partitions,endpoint partitions>>. The following table shows the prefix for the endpoint services:
 
@@ -55,8 +55,8 @@ By default, the endpoints for the transport protocols are managed within a singl
 |AS2 |Send |b2b-outbound-as2-
 |FTP | Receive | b2b-inbound-ftp-
 |FTP | Send | b2b-outbound-ftp-
-|HTTP or HTTPS |Receive |b2b-inbound-http-
-|HTTP or HTTPS |Send |b2b-outbound-http-
+|HTTP(S) |Receive |b2b-inbound-http-
+|HTTP(S) |Send |b2b-outbound-http-
 |SFTP |Receive |b2b-inbound-sftp-
 |SFTP |Send |b2b-outbound-sftp-
 |===
@@ -66,10 +66,10 @@ If you deploy to CloudHub, you can assign static IP addresses to the endpoint ap
 [[endpoint-partitions]]
 == Endpoint Partitions
 
-Use endpoint partitions to deploy endpoints to isolated runtime applications with dedicated compute resources instead of the default shared endpoint application. Partitions support inbound SFTP and FTP endpoints and outbound AS2, SFTP, FTP, HTTP, and HTTPS endpoints. For more information, see xref:endpoint-partitions.adoc[].
+Use endpoint partitions to deploy endpoints to isolated runtime applications with dedicated compute resources instead of the default shared endpoint application. Partitions support inbound SFTP and FTP endpoints and outbound AS2, SFTP, FTP, and HTTP(S) endpoints. For more information, see xref:endpoint-partitions.adoc[].
 
 == See Also
 
 * xref:create-endpoint.adoc[Creating Endpoints]
 * xref:endpoint-partitions.adoc[]
-* xref:deploying-receive-endpoints.adoc[Deploying AS2, HTTP, and HTTPS Receive Endpoints]
+* xref:deploying-receive-endpoints.adoc[Deploying AS2 and HTTP(S) Receive Endpoints]

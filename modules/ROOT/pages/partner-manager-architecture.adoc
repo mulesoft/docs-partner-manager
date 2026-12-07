@@ -41,7 +41,7 @@ Partner Manager deploys endpoint configurations into modular runtime application
 
 * Default partition
 +
-Every protocol and direction pair includes a preconfigured `default` partition. All existing endpoints map to the default partition automatically to maintain backward compatibility.
+The protocols and directions that support partitions include a preconfigured `default` partition. All existing endpoints map to the default partition automatically to maintain backward compatibility.
 * Custom partitions
 +
 Create custom partitions to isolate partner workloads and to allocate dedicated compute capacity, such as replica size and replica count, for each protocol and direction.
@@ -60,11 +60,11 @@ image::endpoint-partitions-architecture.png["Endpoint partitions architecture sh
 
 |image:pm-annotation-2.png["A circle with a number 2 inside"]
 |Inbound Sources
-|Trading partners and backend systems that send messages to Partner Manager. Inbound SFTP and FTP endpoints deploy to the default partition or to a custom partition. Inbound AS2, HTTP, and HTTPS endpoints always deploy as a dedicated Mule application for each endpoint configuration and don't support partitions.
+|Trading partners and backend systems that send messages to Partner Manager. Inbound SFTP and FTP endpoints deploy to the default partition or to a custom partition. Inbound AS2 and HTTP(S) endpoints always deploy as a dedicated Mule application for each endpoint configuration and don't support partitions.
 
 |image:pm-annotation-3.png["A circle with a number 3 inside"]
 |Outbound Targets
-|Trading partners and internal applications that receive messages from Partner Manager. Outbound AS2, SFTP, FTP, HTTP, and HTTPS endpoints deploy to the default partition or to a custom partition. The HTTP partition setting applies to both HTTP and HTTPS endpoints.
+|Trading partners and internal applications that receive messages from Partner Manager. Outbound AS2, SFTP, FTP, and HTTP(S) endpoints deploy to the default partition or to a custom partition. The HTTP(S) partition setting applies to both HTTP and HTTPS endpoints.
 |===
 
 For more information, see xref:endpoints.adoc#endpoint-partitions[Endpoint Partitions].
